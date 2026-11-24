@@ -15,7 +15,7 @@ jobs:
           node-version: '24'
       - run: python3 projects/mobile-engineering-portfolio/verify.py
   swift:
-    runs-on: macos-14
+    runs-on: macos-latest
     strategy:
       matrix:
         project: [swift-expense-ledger, swift-route-planner]
