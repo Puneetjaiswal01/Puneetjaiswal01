@@ -164,3 +164,8 @@ If you’re building something ambitious in mobile, fintech, or developer tools 
 <div align="center">
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:1D4ED8,100:0F2044&height=100&section=footer" width="100%"/>
 </div>
+
+
+## Mobile Engineering Portfolio
+
+[Explore 10 original projects](./projects/mobile-engineering-portfolio): Swift expense and routing libraries, Kotlin caching and card controls, offline sync, payment reconciliation, webhook verification, resilient APIs, ride matching, and release quality gates. Includes demos, tests, and architecture notes.
