@@ -18,6 +18,8 @@ PlugNear connects EV drivers with neighbourhood hosts who can offer a compatible
 
 ## Engineering Labs
 
+**[Charge Lab](https://puneetjaiswal01.github.io/Puneetjaiswal01/charging-lab/)** is a standalone simulation site. Compare EV depot scheduling policies under a shared power cap, or estimate a trip’s energy and charging time. The scenarios are synthetic.
+
 | App | What you can try |
 | --- | --- |
 | [Expense Notebook](https://puneetjaiswal01.github.io/Puneetjaiswal01/#expenses) | Record INR expenses, review category totals, and keep entries in your browser. |

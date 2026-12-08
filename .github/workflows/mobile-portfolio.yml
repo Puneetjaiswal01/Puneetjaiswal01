@@ -14,7 +14,7 @@ jobs:
         with:
           node-version: '24'
       - run: python3 projects/mobile-engineering-portfolio/verify.py
-      - run: node --test docs/model.test.mjs
+      - run: node --test docs/model.test.mjs docs/charging-lab/model.test.mjs
   swift:
     runs-on: macos-latest
     strategy:

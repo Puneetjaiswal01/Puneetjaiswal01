@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Simulate EV depot charging capacity and estimate trip energy with two interactive tools.">
+<title>Charge Lab · EV simulation tools</title>
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.mjs"></script>
+</head>
+<body>
+<header class="wrap header"><a class="brand" href="./">Charge Lab</a><nav aria-label="Main"><a href="#depot">Depot simulator</a><a href="#trip">Trip calculator</a><a href="../">Portfolio ↗</a></nav></header>
+<main class="wrap">
+<section class="hero"><div><p class="eyebrow">EV systems lab</p><h1>What happens when everyone plugs in?</h1><p>Simulate a depot under a shared power limit, compare scheduling policies, and estimate how much energy a trip will take.</p><a class="cta" href="#depot">Run the simulator ↓</a></div><aside class="site-preview" aria-label="Selected depot scenario"><span>Selected scenario</span><strong id="preview-name">Office arrival</strong><div id="preview-ports" class="ports" aria-hidden="true"></div><span id="preview-summary"></span></aside></section>
+<section id="depot" class="section">
+<div class="section-head"><div><p class="eyebrow">Capacity planning</p><h2>Depot simulator</h2></div><p>Both policies use the same synthetic fleet and site. Deadline priority picks the soonest departure among waiting vehicles. Active sessions keep their ports.</p></div>
+<div class="presets" aria-label="Scenario presets"><button type="button" data-preset="commuter" aria-pressed="true">Office arrival</button><button type="button" data-preset="fleet" aria-pressed="false">Fleet turnaround</button><button type="button" data-preset="grid" aria-pressed="false">Grid constrained</button></div>
+<div class="layout">
+<form id="depot-form" class="panel">
+<h3>Scenario inputs</h3>
+<div class="input-grid">
+<label>Vehicles <input name="count" type="number" min="1" max="30" required></label>
+<label>Charging ports <input name="ports" type="number" min="1" max="12" required></label>
+<label>Power per port (kW) <input name="portPower" type="number" min="2" max="150" required></label>
+<label>Site power limit (kW) <input name="sitePower" type="number" min="2" max="500" required></label>
+<label>Arrival interval (min) <input name="arrivalGap" type="number" min="0" max="10" required></label>
+<label>Energy per vehicle (kWh) <input name="energy" type="number" min="3" max="60" required></label>
+<label>Typical dwell time (min) <input name="dwell" type="number" min="30" max="180" required></label>
+</div><button class="cta" type="submit">Compare schedules</button>
+<p class="message" id="depot-status" role="status"></p>
+</form>
+<div class="panel results">
+<h3>Scheduling comparison</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">Metric</th><th scope="col">Arrival order</th><th scope="col">Deadline priority</th></tr></thead><tbody id="comparison"></tbody></table></div>
+<h3>Load and queue over time</h3>
+<label class="policy">Chart policy <select id="policy"><option value="fifo">Arrival order</option><option value="deadline">Deadline priority</option></select></label>
+<div id="chart" class="chart" aria-hidden="true"></div>
+<div class="legend"><span class="load-key">Mean site load</span><span class="queue-key">Peak vehicles waiting</span></div>
+<details><summary>View load and queue data</summary><div class="table-scroll"><table><thead><tr><th scope="col">Interval</th><th scope="col">Mean load (kW)</th><th scope="col">Peak queue</th></tr></thead><tbody id="chart-data"></tbody></table></div></details>
+<details><summary>Inspect individual vehicles</summary><div class="table-scroll"><table><thead><tr><th scope="col">Vehicle</th><th scope="col">Arrival</th><th scope="col">Plug-in</th><th scope="col">Delivered</th></tr></thead><tbody id="vehicle-data"></tbody></table></div></details>
+</div></div>
+<p class="caption">The model uses equal power sharing, constant charging rates and fixed departure windows. The vehicles have small deterministic variations in energy and dwell time. This is a planning simulation with no live grid, vehicle, or charger connection.</p>
+</section>
+<section id="trip" class="section">
+<div class="section-head"><div><p class="eyebrow">Journey energy</p><h2>Trip calculator</h2></div><p>Estimate the energy needed to arrive with a reserve, and how much charging time a shortfall represents.</p></div>
+<div class="layout">
+<form id="trip-form" class="panel"><div class="input-grid">
+<label>Route distance (km) <input name="distance" type="number" min="1" max="4000" value="260" required></label>
+<label>Detour (km) <input name="detour" type="number" min="0" max="500" value="12" required></label>
+<label>Battery capacity (kWh) <input name="battery" type="number" min="1" max="300" step="any" value="58" required></label>
+<label>Consumption (kWh/100 km) <input name="consumption" type="number" min="1" max="100" step="any" value="17" required></label>
+<label>Starting charge (%) <input name="start" type="number" min="0" max="100" step="any" value="75" required></label>
+<label>Arrival reserve (%) <input name="reserve" type="number" min="0" max="99" step="any" value="15" required></label>
+<label>Charger power (kW) <input name="charger" type="number" min="1" max="500" step="any" value="50" required></label>
+</div><button type="submit" class="cta">Estimate trip</button></form>
+<div class="panel results"><h3>Trip estimate</h3><dl id="trip-output"></dl><p class="message" id="trip-status" role="status"></p><p class="caption">Charge time is an ideal lower bound at the selected constant power. Weather, traffic, battery taper, charging losses, and charger access can change the result.</p></div>
+</div></section>
+</main>
+<footer class="wrap footer"><a href="../">Puneet Jaiswal · Portfolio</a><a href="https://www.plugnear.in/">PlugNear pilot ↗</a></footer>
+</body></html>
