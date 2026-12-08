@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Puneet Jaiswal’s mobile engineering portfolio, with runnable demos for expense tracking, offline sync, and startup performance.">
+  <title>Puneet Jaiswal | Mobile Engineering</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="shell mast">
+    <a href="./" class="wordmark">Puneet Jaiswal</a>
+    <nav aria-label="Main"><a href="#apps">Apps</a><a href="#experience">Experience</a><a href="https://github.com/Puneetjaiswal01">GitHub ↗</a></nav>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="intro">
+      <div><p class="eyebrow">Mobile engineer · Gurugram, India</p><h1 id="intro">Mobile software for real-world conditions.</h1><p>I build iOS and Android software with Swift and Kotlin, with a focus on offline behavior, payment flows, and release quality.</p><a class="primary" href="#apps">Try the apps ↓</a></div>
+      <aside class="hero-note"><span>Current work</span><strong>iOS App Developer<br>Google</strong><p>Swift · Kotlin · Mobile architecture</p></aside>
+    </section>
+
+    <section id="apps" aria-labelledby="apps-heading">
+      <div class="section-head"><h2 id="apps-heading">Try the apps</h2><p>Three personal projects informed by the problems I work on. The sync and benchmark samples use synthetic data.</p></div>
+      <div class="apps">
+        <article class="app" id="expenses">
+          <div class="card-head"><h3>Expense notebook</h3><p>Record expenses in INR and see how spending breaks down. Entries stay in this browser.</p></div>
+          <form id="expense-form">
+            <label>Description<input name="description" required maxlength="60" placeholder="Lunch"></label>
+            <div class="fields"><label>Category<select name="category"><option>Food</option><option>Travel</option><option>Supplies</option><option>Other</option></select></label>
+            <label>Amount (₹)<input name="amount" inputmode="decimal" required maxlength="10" placeholder="125.50"></label></div>
+            <button type="submit">Add expense</button>
+          </form>
+          <p id="expense-status" class="status" role="status"></p>
+          <div class="metric"><span>Total</span><strong id="expense-total">₹0.00</strong></div>
+          <ul id="expense-summary" class="rows" aria-label="Category totals"></ul>
+          <ul id="expense-list" class="rows entries" aria-label="Expenses"></ul>
+        </article>
+
+        <article class="app" id="sync">
+          <div class="card-head"><h3>Offline sync lab</h3><p>Queue a local edit, simulate a competing server edit, and resolve a version conflict.</p></div>
+          <form id="sync-form">
+            <label>Local note<input id="local-note" name="note" value="Meet at the station" required maxlength="80"></label>
+            <button type="submit">Queue local edit</button>
+          </form>
+          <div class="actions"><button id="remote-edit" type="button" class="secondary">Edit on server</button><button id="sync-now" type="button" class="secondary">Sync</button></div>
+          <dl class="sync-state"><dt>Server note</dt><dd id="server-note"></dd><dt>Pending edit</dt><dd id="pending-note"></dd></dl>
+          <div id="resolve" class="actions" hidden><button id="keep-local" type="button">Apply local edit</button><button id="keep-server" type="button" class="secondary">Keep server edit</button></div>
+          <p id="sync-status" class="status" role="status"></p>
+          <button type="button" id="reset-sync" class="quiet">Reset scenario</button>
+        </article>
+
+        <article class="app" id="startup">
+          <div class="card-head"><h3>Startup benchmark</h3><p>Compare baseline and candidate startup samples against an absolute p95 budget and a regression limit.</p></div>
+          <form id="benchmark-form">
+            <label>Baseline (ms)<textarea name="baseline" rows="2" required>680, 710, 720, 740, 755, 780, 830, 900</textarea></label>
+            <label>Candidate (ms)<textarea name="candidate" rows="2" required>610, 630, 660, 685, 700, 725, 770, 810</textarea></label>
+            <div class="fields"><label>p95 budget (ms)<input name="budget" type="number" min="1" max="600000" value="850" required></label><label>Max regression (%)<input name="regression" type="number" min="0" max="100" step="0.1" value="5" required></label></div>
+            <button type="submit">Compare builds</button>
+          </form>
+          <p id="benchmark-status" class="status" role="status"></p>
+          <dl class="sync-state"><dt>Baseline p95</dt><dd id="baseline-p95">–</dd><dt>Candidate p95</dt><dd id="candidate-p95">–</dd><dt>Change</dt><dd id="benchmark-change">–</dd></dl>
+        </article>
+      </div>
+    </section>
+    <section id="experience" class="experience" aria-labelledby="experience-heading">
+      <div class="section-head"><h2 id="experience-heading">Experience</h2><p>Selected work from my mobile and payments roles.</p></div>
+      <dl>
+        <dt>Google <span>Feb 2026–present</span></dt><dd>iOS App Developer · Cross-platform features for Google Maps and Google One, with a focus on reliability and offline consistency.</dd>
+        <dt>Google <span>Nov 2024–Feb 2026</span></dt><dd>Lead Application Developer · Led a distributed mobile team and a Kotlin-first modular architecture effort.</dd>
+        <dt>JPMorganChase <span>Apr–Nov 2024</span></dt><dd>Senior Application Developer · Mobile banking, API performance, caching, and test coverage.</dd>
+        <dt>American Express <span>Jan 2023–Apr 2024</span></dt><dd>Application Developer · Card authorization, mobile startup performance, and app stability.</dd>
+        <dt>Razorpay <span>Jun 2021–Jan 2023</span></dt><dd>Frontend Developer · React and TypeScript payment flows, reconciliation, and payroll automation.</dd>
+      </dl>
+    </section>
+  </main>
+  <footer class="shell footer"><span>Puneet Jaiswal</span><div><a href="https://github.com/Puneetjaiswal01?tab=projects">Project boards ↗</a><a href="https://www.linkedin.com/in/puneet-jaiswal-bb03ab371">LinkedIn ↗</a></div></footer>
+</body>
+</html>
