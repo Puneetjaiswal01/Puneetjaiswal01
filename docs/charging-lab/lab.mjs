@@ -24,7 +24,21 @@ function tableBody(target, data) {
   }));
 }
 
+function drawDepot() {
+  const run = runs[id('policy').value];
+  const time = id('preview-time');
+  time.max = run.horizon - 1;
+  const minute = Number(time.value);
+  const charging = run.vehicles.filter(vehicle => vehicle.start !== null &&
+    vehicle.start <= minute && minute < vehicle.end).length;
+  Array.from(id('preview-ports').children).forEach((port, index) => {
+    port.classList.toggle('occupied', index < charging);
+  });
+  id('preview-state').textContent = `Minute ${minute} · ${charging} charging · ${run.trace[minute].queued} waiting`;
+}
+
 function draw() {
+  drawDepot();
   const run = runs[id('policy').value];
   const step = Math.ceil(run.horizon / 24);
   const bins = [];
@@ -36,7 +50,7 @@ function draw() {
       queue: Math.max(...samples.map(row => row.queued)),
     });
   }
-  const scale = Math.max(run.maxQueue, 1);
+  const scale = Math.max(runs.fifo.maxQueue, runs.deadline.maxQueue, 1);
   id('chart').replaceChildren(...bins.map(bin => {
     const slot = document.createElement('div');
     slot.className = 'bin';
@@ -95,6 +109,7 @@ depot.addEventListener('submit', event => {
   compare();
 });
 id('policy').addEventListener('change', draw);
+id('preview-time').addEventListener('input', drawDepot);
 selectPreset(presets[0]);
 
 function calculateTrip() {
