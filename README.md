@@ -6,7 +6,7 @@ Senior mobile application developer in Gurgaon, India. I work across iOS and And
 
 ## Personal Engineering Portfolio
 
-Ten runnable libraries and command-line demos using synthetic data. These are independent of my employer work. I used Codex to help build, document, and verify the portfolio.
+Ten runnable libraries and command-line demos using synthetic data. These are independent of my employer work. Each project includes a short example and tests for the behavior it documents.
 
 | Area | Projects |
 | --- | --- |

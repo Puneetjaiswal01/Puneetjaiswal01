@@ -1,6 +1,6 @@
 # Mobile Engineering Portfolio
 
-Ten original, focused projects covering native mobile domain design, offline systems, payments, API resilience, and release engineering. Puneet Jaiswal’s personal portfolio, developed with Codex assistance. The demos use synthetic data and are independent of employer work.
+Ten original, focused projects covering native mobile domain design, offline systems, payments, API resilience, and release engineering. Part of Puneet Jaiswal’s personal engineering portfolio. The demos use synthetic data and are independent of employer work.
 
 | Project | Stack | Focus |
 |---|---|---|
