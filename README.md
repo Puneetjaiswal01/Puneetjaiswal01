@@ -16,6 +16,10 @@ PlugNear connects EV drivers with neighbourhood hosts who can offer a compatible
 
 [PlugNear website](https://www.plugnear.in/) · [Open the web app](https://app.plugnear.in/app/) · [Fleet Pilot Planner](https://www.plugnear.in/fleet-pilot/) · [Source and implementation notes](https://github.com/Puneetjaiswal01/plugnear)
 
+## Terminus · Lunar Habitat Simulator
+
+[Run a mission](https://puneetjaiswal01.github.io/Puneetjaiswal01/terminus/) in a fictional lunar outpost. Manage battery reserves and discretionary loads across three power emergencies, replay the outcome, and export the flight log.
+
 ## Engineering Labs
 
 **[Charge Lab](https://puneetjaiswal01.github.io/Puneetjaiswal01/charging-lab/)** is a standalone simulation site. Compare EV depot scheduling policies under a shared power cap, or estimate a trip’s energy and charging time. The scenarios are synthetic.
