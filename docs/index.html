@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Puneet Jaiswal’s mobile engineering portfolio, with runnable demos for expense tracking, offline sync, and startup performance.">
+  <meta name="description" content="Explore PlugNear, Puneet Jaiswal’s EV charging pilot for Delhi NCR, and engineering demos for offline sync, payments, and mobile performance.">
   <title>Puneet Jaiswal | Mobile Engineering</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.mjs"></script>
@@ -11,16 +11,40 @@
 <body>
   <header class="shell mast">
     <a href="./" class="wordmark">Puneet Jaiswal</a>
-    <nav aria-label="Main"><a href="#apps">Apps</a><a href="#experience">Experience</a><a href="https://github.com/Puneetjaiswal01">GitHub ↗</a></nav>
+    <nav aria-label="Main"><a href="#plugnear">PlugNear</a><a href="#apps">Labs</a><a href="#experience">Experience</a><a href="https://github.com/Puneetjaiswal01">GitHub ↗</a></nav>
   </header>
   <main class="shell">
-    <section class="hero" aria-labelledby="intro">
-      <div><p class="eyebrow">Mobile engineer · Gurugram, India</p><h1 id="intro">Mobile software for real-world conditions.</h1><p>I build iOS and Android software with Swift and Kotlin, with a focus on offline behavior, payment flows, and release quality.</p><a class="primary" href="#apps">Try the apps ↓</a></div>
-      <aside class="hero-note"><span>Current work</span><strong>iOS App Developer<br>Google</strong><p>Swift · Kotlin · Mobile architecture</p></aside>
+    <section class="hero" id="plugnear" aria-labelledby="intro">
+      <div class="hero-copy">
+        <p class="eyebrow">Featured project · Delhi NCR</p>
+        <h1 id="intro">PlugNear</h1>
+        <p class="hero-lead">EV charging with neighbourhood hosts.</p>
+        <p>PlugNear brings charger discovery, reservable time windows, and host-confirmed charging into one mobile-first pilot. It is designed for drivers who need to know whether a charger fits their vehicle and whether a host can actually receive them.</p>
+        <div class="feature-actions"><a href="https://app.plugnear.in/app/" class="launch">Open the web app ↗</a><a href="https://www.plugnear.in/">Visit PlugNear ↗</a></div>
+        <p class="pilot-state">The web app is live in pilot development. Real bookings and payments depend on pilot rollout.</p>
+      </div>
+      <aside class="hero-note" aria-label="PlugNear driver journey">
+        <p class="eyebrow">The driver journey</p>
+        <ol class="journey">
+          <li><strong>Find a compatible charger</strong><span>Browse by connector, power, and live availability.</span></li>
+          <li><strong>Request a time window</strong><span>The server checks host availability and prices the request.</span></li>
+          <li><strong>Confirm and charge</strong><span>The host confirms receipt in the pilot flow before the session starts.</span></li>
+        </ol>
+      </aside>
+    </section>
+
+    <section class="feature-details" aria-labelledby="design-heading">
+      <div class="section-head"><h2 id="design-heading">Inside PlugNear</h2><p>Expo for mobile development. A web-first PWA for the pilot. A separate React console for host review and operations.</p></div>
+      <div class="decisions">
+        <article><h3>Keep discovery relevant</h3><p>PostGIS narrows nearby results, then connector and power filters help drivers find a usable charger. Only approved listings from verified hosts appear in discovery.</p></article>
+        <article><h3>Guard the reservation on the server</h3><p>Clients request a published time window. The server sets the price and revalidates availability. A database exclusion constraint guards against overlapping requests.</p></article>
+        <article><h3>Keep payment states explicit</h3><p>The direct-to-host UPI pilot design separates a driver’s reported transfer from the host’s receipt confirmation. The app does not treat a screenshot as payment verification.</p></article>
+      </div>
+      <div class="feature-links"><a href="https://www.plugnear.in/fleet-pilot/">Try the Fleet Pilot Planner ↗</a><a href="https://github.com/Puneetjaiswal01/plugnear">Explore the implementation ↗</a></div>
     </section>
 
     <section id="apps" aria-labelledby="apps-heading">
-      <div class="section-head"><h2 id="apps-heading">Try the apps</h2><p>Three personal projects informed by the problems I work on. The sync and benchmark samples use synthetic data.</p></div>
+      <div class="section-head"><h2 id="apps-heading">Engineering labs</h2><p>Small, runnable experiments in expense tracking, conflict resolution, and mobile startup performance.</p></div>
       <div class="apps">
         <article class="app" id="expenses">
           <div class="card-head"><h3>Expense notebook</h3><p>Record expenses in INR and see how spending breaks down. Entries stay in this browser.</p></div>

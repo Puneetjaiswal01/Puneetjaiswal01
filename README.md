@@ -1,12 +1,22 @@
 # Puneet Jaiswal
 
-Senior mobile application developer in Gurugram, India. I build iOS and Android software in Swift and Kotlin and have worked on offline sync, mobile banking, payment flows, and release engineering.
+Senior mobile application developer in Gurugram, India. My background is in native mobile development and payments. My featured project is PlugNear, a peer-to-peer EV charging pilot for Delhi NCR.
 
 [LinkedIn](https://www.linkedin.com/in/puneet-jaiswal-bb03ab371) · [Email](mailto:puneet020199@gmail.com)
 
 [Visit the portfolio website](https://puneetjaiswal01.github.io/Puneetjaiswal01/)
 
-## Interactive Apps
+## Featured Project · PlugNear
+
+PlugNear connects EV drivers with neighbourhood hosts who can offer a compatible charger during a published time window. The public launch site, installable web app, and fleet planning tool each serve a different part of the pilot.
+
+- **Discovery.** Search nearby verified-host listings by connector, power, price, and availability. PostGIS handles the proximity query and the server rechecks availability at reservation time.
+- **Reservations.** Published host windows feed server-priced requests. A database exclusion constraint prevents overlapping pending or confirmed sessions.
+- **Charging and payments.** The pilot flow is designed around direct-to-host UPI and manual receipt confirmation before charging can start. The live web app is in pilot development, and public booking and payments are subject to rollout gates.
+
+[PlugNear website](https://www.plugnear.in/) · [Open the web app](https://app.plugnear.in/app/) · [Fleet Pilot Planner](https://www.plugnear.in/fleet-pilot/) · [Source and implementation notes](https://github.com/Puneetjaiswal01/plugnear)
+
+## Engineering Labs
 
 | App | What you can try |
 | --- | --- |
