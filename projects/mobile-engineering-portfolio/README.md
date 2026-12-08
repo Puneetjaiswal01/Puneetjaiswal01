@@ -17,6 +17,6 @@ Ten original, focused projects covering native mobile domain design, offline sys
 
 ## Verification
 
-Run `python3 verify.py` from this directory for Python and TypeScript checks. Native Swift and Kotlin checks are defined in `.github/workflows/portfolio.yml` and require their respective toolchains. Each project has its own run instructions and limitations.
+Run `python3 verify.py` from this directory for Python and TypeScript checks. The [automated checks](https://github.com/Puneetjaiswal01/Puneetjaiswal01/actions/workflows/mobile-portfolio.yml) cover all ten projects. Running the Swift and Kotlin checks locally requires their respective toolchains. Each project has its own run instructions and limitations.
 
 These are libraries and CLI demonstrations, not complete App Store or Play Store applications. No employer source, real transactions, private resume details, or production credentials are included.
