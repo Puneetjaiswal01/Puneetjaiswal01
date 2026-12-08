@@ -3,7 +3,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-PYTHON_TEST = (sys.executable, "-m", "unittest", "-v")
+PYTHON_TEST = (sys.executable, "-m", "unittest", "-v", "test_app")
 NODE_TEST = ("node", "--test", "test.mjs")
 PROJECTS = (
     ("mobile-release-gate", PYTHON_TEST, (sys.executable, "app.py", "fixtures/metrics.json")),
