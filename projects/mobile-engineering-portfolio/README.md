@@ -19,4 +19,19 @@ Ten original, focused projects covering native mobile domain design, offline sys
 
 Run `python3 verify.py` from this directory to run the six Python and TypeScript test suites and demos. The [automated checks](https://github.com/Puneetjaiswal01/Puneetjaiswal01/actions/workflows/mobile-portfolio.yml) run the tests and demos for all ten projects. Running the Swift and Kotlin checks locally requires their respective toolchains. Each project has its own run instructions and limitations.
 
+### What the demos show
+
+| Project | Expected behavior |
+| --- | --- |
+| Swift Expense Ledger | Prints a total in INR minor units and a breakdown by category. |
+| Swift Offline Route Planner | Prints the chosen path and its total distance in meters. |
+| Kotlin TTL Cache | Returns a cached value before its TTL and a cache miss after expiry. |
+| Kotlin Card Controls | Processes a freeze and then an unfreeze with successive revisions. |
+| Offline Sync Engine | Replays a queued edit and reports no conflicts for the sample record. |
+| Settlement Reconciler | Prints an empty discrepancy list for the matching sample files. |
+| Payment Webhook Inbox | Processes one signed event and identifies its repeat as a duplicate. |
+| Resilient API Client | Recovers after a temporary response failure. |
+| Ride Match Service | Prints an eligible driver and the straight-line distance. |
+| Mobile Release Gate | Approves the sample metrics and reports the result of each threshold. |
+
 These are libraries and CLI demonstrations, not complete App Store or Play Store applications. No employer source, real transactions, private resume details, or production credentials are included.
