@@ -40,6 +40,20 @@ Ten runnable libraries and command-line demos using synthetic data. These are in
 
 [Browse the full portfolio and run instructions](./projects/mobile-engineering-portfolio) · [Automated checks](https://github.com/Puneetjaiswal01/Puneetjaiswal01/actions/workflows/mobile-portfolio.yml)
 
+## Run and Discuss
+
+Use **Code → Codespaces** to open a workspace with Node 24 and Python 3.12, or run the same commands locally:
+
+```sh
+python3 projects/mobile-engineering-portfolio/verify.py
+node --test docs/model.test.mjs
+python3 -m http.server 8000 --directory docs
+```
+
+Open port 8000 to try the browser apps. The Swift and Kotlin examples have their own toolchain and run instructions.
+
+[Start here and ask questions](https://github.com/Puneetjaiswal01/Puneetjaiswal01/discussions/34) · [Browse the completed project boards](https://github.com/Puneetjaiswal01?tab=projects)
+
 ## Professional Experience
 
 | Years | Company | Role |

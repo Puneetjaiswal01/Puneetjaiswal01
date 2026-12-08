@@ -1,0 +1,16 @@
+{
+  "name": "Mobile Engineering Portfolio",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "Portfolio website",
+      "onAutoForward": "notify"
+    }
+  }
+}
