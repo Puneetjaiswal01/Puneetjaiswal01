@@ -12,10 +12,10 @@
   <a class="skip" href="#operations">Skip to mission controls</a>
   <header class="shell header">
     <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">◈</span> TERMINUS</a>
-    <nav aria-label="Main"><a href="#operations">Mission controls</a><a href="#flight-data">Flight data</a><a href="../">Portfolio ↗</a></nav>
+    <nav aria-label="Main"><a href="#operations">Mission controls</a><a href="#plan-comparison">Compare plans</a><a href="#flight-data">Flight data</a><a href="../">Portfolio ↗</a></nav>
   </header>
   <main class="shell" id="main">
-    <div class="intro"><div><p class="eyebrow">Shackleton Ridge · Fictional mission</p><h1>Lunar habitat operations</h1></div><p>Run an outpost through a power emergency. Choose what stays online, protect the battery reserve, then scrub the mission to see what happened.</p></div>
+    <div class="intro"><div><p class="eyebrow">Shackleton Ridge · Fictional mission</p><h1>Lunar habitat operations</h1></div><p>Run an outpost through a power emergency. Choose what stays online, then compare how two plans weather the same incident.</p></div>
     <div class="mission-layout">
       <section class="viewport panel" aria-labelledby="surface-heading">
         <div class="surface">
@@ -34,6 +34,10 @@
           <input id="mission-time" type="range" min="0" max="0" value="0">
           <div class="timeline-ticks" aria-hidden="true"><span id="timeline-start">01 h</span><span id="timeline-end">—</span></div>
           <p id="timeline-event" class="timeline-event"></p>
+          <div class="timeline-actions">
+            <button id="jump-battery" class="quiet" type="button">Lowest battery</button>
+            <button id="jump-outage" class="quiet" type="button">First critical loss</button>
+          </div>
         </div>
       </section>
       <section id="operations" class="controls panel" aria-labelledby="controls-heading">
@@ -43,10 +47,35 @@
         <p id="scenario-description" class="secondary scenario-description"></p>
         <label class="field reserve-label" for="reserve">Battery reserve <output for="reserve" id="reserve-display">20%</output></label>
         <input id="reserve" type="range" min="0" max="60" step="5" value="20">
-        <div class="priority"><label for="priority">Prioritize critical systems</label><input type="checkbox" id="priority" checked></div>
+        <div class="priority">
+          <label for="priority">Protect critical power</label>
+          <input type="checkbox" id="priority" aria-describedby="reserve-help" checked>
+        </div>
+        <p id="reserve-help" class="secondary reserve-help">Only critical loads can draw on the protected battery reserve. Optional loads pause if critical demand goes unmet.</p>
         <fieldset><legend>Habitat systems</legend><div id="systems"></div></fieldset>
       </section>
     </div>
+    <section id="plan-comparison" class="panel comparison" aria-labelledby="comparison-heading">
+      <div class="comparison-header">
+        <div>
+          <h2 id="comparison-heading">Compare mission plans</h2>
+          <p id="reference-label" class="secondary" role="status"></p>
+        </div>
+        <div class="comparison-actions">
+          <button id="pin-plan" type="button">Pin current plan</button>
+          <button id="reset-reference" class="quiet" type="button" disabled>Use default</button>
+        </div>
+      </div>
+      <table class="comparison-table" aria-describedby="comparison-note">
+        <thead><tr><th scope="col">Outcome</th><th scope="col">Current</th><th scope="col">Reference</th><th scope="col">Change</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Critical coverage</th><td id="current-coverage"></td><td id="reference-coverage"></td><td id="change-coverage"></td></tr>
+          <tr><th scope="row">End battery</th><td id="current-battery"></td><td id="reference-battery"></td><td id="change-battery"></td></tr>
+          <tr><th scope="row">Optional energy delivered</th><td id="current-optional"></td><td id="reference-optional"></td><td id="change-optional"></td></tr>
+        </tbody>
+      </table>
+      <p id="comparison-note" class="secondary">Turning off optional systems lowers demand. Compare the energy that reached those systems to see what you gave up.</p>
+    </section>
     <section id="flight-data" class="flight" aria-labelledby="flight-heading">
       <div class="panel-heading flight-heading"><div><p class="eyebrow">After-action report</p><h2 id="flight-heading">Flight data</h2></div><button type="button" id="download">Download flight log</button></div>
       <div class="metrics" id="mission-metrics" aria-label="Mission outcomes">
@@ -55,7 +84,7 @@
         <div class="panel"><span>Unserved demand</span><strong id="unserved">—</strong><small id="unserved-detail"></small></div>
       </div>
       <div class="panel chart-panel">
-        <div class="panel-heading"><h3>Power and storage</h3><div class="chart-key"><span class="solar-key">Solar</span><span class="load-key">Demand</span><span class="battery-key">Battery</span></div></div>
+        <div class="panel-heading"><h3>Power and storage</h3><div class="chart-key"><span class="solar-key">Solar</span><span class="load-key">Demand</span><span class="battery-key">Battery</span><span class="reference-key">Reference battery</span></div></div>
         <p class="secondary">Power in kW on the left axis. Stored energy in kWh on the right.</p>
         <canvas id="chart" aria-hidden="true"></canvas>
         <details><summary>View hourly data</summary><div class="table-scroll"><table><thead><tr><th scope="col">Hour</th><th scope="col">Solar kW</th><th scope="col">Demand kW</th><th scope="col">Battery kWh</th><th scope="col">Systems offline</th></tr></thead><tbody id="hours"></tbody></table></div></details>

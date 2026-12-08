@@ -55,3 +55,24 @@ test('scenario decisions are deterministic and input validation rejects nonphysi
   assert.throws(() => simulate({ reserve: 101 }), RangeError);
   assert.throws(() => simulate({ scenario: { ...scenarios.dustStorm, initial: 5000 } }), RangeError);
 });
+
+test('mission milestones identify the first critical loss and earliest low battery hour', () => {
+  const scenario = { solar: 0, battery: 46, initial: 46, hours: 4 };
+  const run = simulate({ scenario, reserve: 50 });
+
+  assert.equal(run.firstCriticalLossHour, 3);
+  assert.equal(run.lowestBatteryHour, 2);
+  assert.equal(run.samples[run.lowestBatteryHour - 1].battery, 0);
+  assert.equal(simulate({ scenario: { ...scenario, solar: 50 } }).firstCriticalLossHour, null);
+});
+
+test('disabling optional work shows the energy given up even when unserved demand is zero', () => {
+  const scenario = { solar: 50, battery: 50, initial: 0, hours: 2 };
+  const allSystems = simulate({ scenario });
+  const criticalOnly = simulate({ scenario, enabled: ['life-support', 'thermal', 'comms'] });
+
+  assert.equal(allSystems.unserved, 0);
+  assert.equal(criticalOnly.unserved, 0);
+  assert.equal(allSystems.discretionaryEnergy, 54);
+  assert.equal(criticalOnly.discretionaryEnergy, 0);
+});

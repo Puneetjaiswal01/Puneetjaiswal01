@@ -41,7 +41,9 @@ export const systems = Object.freeze([
 ]);
 
 export const defaults = Object.freeze(systems.map(system => system.id));
+export const defaultPlan = Object.freeze({ enabled: defaults, reserve: 20, priority: true });
 const criticalFirst = Object.freeze([...systems.filter(system => system.critical), ...systems.filter(system => !system.critical)]);
+const critical = systems.filter(system => system.critical);
 
 function incidentCurve(id, index) {
   switch (id) {
@@ -61,7 +63,7 @@ function incidentCurve(id, index) {
   }
 }
 
-export function simulate({ scenario = 'lunarNight', enabled = defaults, reserve = 20, priority = true } = {}) {
+export function simulate({ scenario = 'lunarNight', enabled = defaultPlan.enabled, reserve = defaultPlan.reserve, priority = defaultPlan.priority } = {}) {
   const mission = typeof scenario === 'string' ? scenarios[scenario] : scenario;
   if (!mission || !Number.isInteger(mission.hours) || mission.hours < 1 || mission.hours > 168 ||
       !Number.isFinite(mission.solar) || mission.solar < 0 || !Number.isFinite(mission.battery) || mission.battery <= 0 ||
@@ -76,7 +78,6 @@ export function simulate({ scenario = 'lunarNight', enabled = defaults, reserve 
   const order = priority ? criticalFirst : systems;
   const selected = order.filter(system => active.has(system.id));
   const load = selected.reduce((total, system) => total + system.kw, 0);
-  const critical = systems.filter(system => system.critical);
   const floor = mission.battery * reserve / 100;
   let battery = mission.initial;
   let criticalHours = 0;
@@ -85,6 +86,10 @@ export function simulate({ scenario = 'lunarNight', enabled = defaults, reserve 
   let usedEnergy = 0;
   let solarEnergy = 0;
   let spilledEnergy = 0;
+  let discretionaryEnergy = 0;
+  let firstCriticalLossHour = null;
+  let lowestBatteryHour = 1;
+  let lowestBattery = Infinity;
   const samples = [];
 
   // One-hour intervals make kW averaged over a sample numerically equal to kWh in that interval.
@@ -100,6 +105,7 @@ export function simulate({ scenario = 'lunarNight', enabled = defaults, reserve 
       if (!deferred && demandServed + system.kw <= available + tolerance) {
         served.push(system.id);
         demandServed += system.kw;
+        if (!system.critical) discretionaryEnergy += system.kw;
       } else {
         shed.push(system.id);
         if (system.critical) criticalShortfall = true;
@@ -109,7 +115,15 @@ export function simulate({ scenario = 'lunarNight', enabled = defaults, reserve 
     const remaining = battery + solar - demandServed;
     const spill = Math.max(0, remaining - mission.battery);
     battery = Math.max(0, Math.min(mission.battery, remaining));
-    if (critical.every(system => served.includes(system.id))) criticalHours++;
+    if (critical.every(system => served.includes(system.id))) {
+      criticalHours++;
+    } else {
+      firstCriticalLossHour ??= index + 1;
+    }
+    if (battery < lowestBattery) {
+      lowestBattery = battery;
+      lowestBatteryHour = index + 1;
+    }
     const unmet = load - demandServed;
     const offline = systems.map(system => system.id).filter(id => !served.includes(id));
 
@@ -127,5 +141,6 @@ export function simulate({ scenario = 'lunarNight', enabled = defaults, reserve 
   return {
     samples, finalBattery: round(battery), unserved, criticalHours, peakSolar: round(peakSolar),
     solarEnergy: round(solarEnergy), usedEnergy, spilledEnergy: round(spilledEnergy),
+    discretionaryEnergy, firstCriticalLossHour, lowestBatteryHour,
   };
 }

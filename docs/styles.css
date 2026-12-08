@@ -687,3 +687,180 @@ form button,.actions button{font-size:14px;padding:11px}
   .case-lab-card { display: flex; }
   .case-lab-visual { min-height: 140px; border-right: 0; border-bottom: 1px solid #394532; }
 }
+
+.lunar-feature {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  overflow: hidden;
+  margin-top: clamp(40px, 7vw, 78px);
+  border: 1px solid #476272;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 85% 0, #22394a, transparent 65%), #101c26;
+  color: #edf6ff;
+  box-shadow: 0 24px 52px #0004;
+}
+.lunar-feature-copy {
+  align-self: center;
+  padding: clamp(24px, 4vw, 48px);
+}
+.lunar-feature .eyebrow { color: #9ae1f5; }
+.lunar-feature h3 {
+  margin-bottom: 10px;
+  color: #edf6ff;
+  font-size: clamp(3rem, 5.3vw, 5.45rem);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+.lunar-feature h3 span { color: #9ae1f5; }
+.lunar-feature-copy .lunar-subtitle {
+  margin-bottom: 16px;
+  color: #dbe8f0;
+  font-size: 1.2rem;
+  font-weight: 650;
+}
+.lunar-feature-copy p:not(.eyebrow, .lunar-subtitle) {
+  max-width: 44ch;
+  margin-bottom: 22px;
+  color: #b4c7d4;
+}
+.lunar-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+}
+.lunar-links .text-link { min-height: 44px; text-decoration: underline; }
+.lunar-button { background: #a4eaff; color: #142735; }
+.lunar-button:hover { background: #c7f2ff; }
+.lunar-feature-art {
+  position: relative;
+  min-width: 0;
+  min-height: 360px;
+  margin: 0;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  background: #182936;
+}
+.lunar-feature-art img {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lunar-feature-art::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(0deg, #071420e6, transparent 44%);
+}
+.lunar-feature-art figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  width: 100%;
+  padding: 18px 24px;
+  color: #d3e7f2;
+  font: .8rem var(--mono);
+}
+
+.github-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 22px;
+}
+.github-layout ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.repo-list {
+  display: grid;
+  gap: 12px;
+}
+.repo-list > li,
+.github-activity {
+  padding: clamp(16px, 2vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #181e16;
+}
+.repo-list a {
+  color: var(--mint);
+  font-family: var(--display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.repo-list p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: .94rem;
+}
+.activity-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 5px;
+}
+.activity-head h3 { margin: 0; font-size: 1.25rem; }
+#github-refresh {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #5b7050;
+  border-radius: 6px;
+  background: #212d1e;
+  color: #d5e8cc;
+}
+#github-refresh[aria-disabled="true"] { opacity: .65; cursor: wait; }
+#github-commits li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 6px 18px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+#github-commits a { overflow-wrap: anywhere; }
+#github-commits a:hover { color: var(--mint); text-decoration: underline; }
+#github-commits time { font: .78rem var(--mono); color: var(--muted); }
+.activity-status { margin: 12px 0 0; color: var(--muted); font-size: .85rem; }
+.github-activity .text-link { color: var(--mint); min-height: 44px; }
+
+@media (max-width: 750px) {
+  .lunar-feature, .github-layout { grid-template-columns: 1fr; }
+  .lunar-feature-art { min-height: 0; aspect-ratio: 3 / 2; }
+}
+@media (max-width: 420px) {
+  #github-commits li { grid-template-columns: minmax(0, 1fr); }
+  .lunar-feature-art figcaption { padding: 14px 18px; }
+}
+
+.contact-socials {
+  display: grid;
+  gap: 2px;
+  min-width: min(100%, 235px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.contact-socials a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  border-bottom: 1px solid #46563a;
+  color: #e1edcf;
+  font-size: .9rem;
+}
+.contact-socials a:hover { color: var(--mint); }
+.contact-socials span { color: #adbe9c; font-size: .78rem; }

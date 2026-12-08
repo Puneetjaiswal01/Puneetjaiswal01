@@ -18,7 +18,7 @@ PlugNear connects EV drivers with neighbourhood hosts who can offer a compatible
 
 ## Terminus · Lunar Habitat Simulator
 
-[Run a mission](https://puneetjaiswal01.github.io/Puneetjaiswal01/terminus/) in a fictional lunar outpost. Manage battery reserves and discretionary loads across three power emergencies, replay the outcome, and export the flight log.
+Manage battery reserves and discretionary loads across three fictional lunar power emergencies. Compare the current plan with a default or pinned reference, jump to critical events on the timeline, and export the flight log. [Run a mission](https://puneetjaiswal01.github.io/Puneetjaiswal01/terminus/)
 
 ## Engineering Labs
 

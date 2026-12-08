@@ -1,4 +1,4 @@
-import { defaults, scenarios, simulate, systems } from './model.mjs';
+import { defaultPlan, scenarios, simulate, systems } from './model.mjs';
 
 const byId = id => document.getElementById(id);
 const put = (id, value) => { byId(id).textContent = value; };
@@ -8,11 +8,18 @@ const priority = byId('priority');
 const time = byId('mission-time');
 const canvas = byId('chart');
 const play = byId('play');
+const jumpBattery = byId('jump-battery');
+const jumpOutage = byId('jump-outage');
+const resetReference = byId('reset-reference');
 const systemNames = new Map(systems.map(system => [system.id, system.label]));
 const criticalSystems = systems.filter(system => system.critical);
 const whole = new Intl.NumberFormat('en', { maximumFractionDigits: 0 });
+const measured = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+const signed = new Intl.NumberFormat('en', { maximumFractionDigits: 2, signDisplay: 'exceptZero' });
+const pinnedPlans = new Map();
 let mission;
 let run;
+let referenceRun;
 let timer;
 
 for (const scenario of Object.values(scenarios)) {
@@ -33,7 +40,7 @@ for (const system of systems) {
   label.append(detail);
   const input = document.createElement('input');
   input.type = 'checkbox';
-  input.checked = defaults.includes(system.id);
+  input.checked = defaultPlan.enabled.includes(system.id);
   input.value = system.id;
   input.disabled = system.critical;
   row.append(label, input);
@@ -43,6 +50,26 @@ const systemControls = Array.from(byId('systems').querySelectorAll('input'));
 
 function hourLabel(hour) {
   return `T+${String(hour).padStart(2, '0')} h`;
+}
+
+function updateComparison() {
+  const pinned = pinnedPlans.get(mission.id);
+  referenceRun = pinned?.run ?? simulate({ scenario: mission });
+  const label = pinned?.label ?? `Default plan · ${defaultPlan.reserve}% reserve · all optional systems enabled`;
+  put('reference-label', `${mission.label} · ${label}`);
+  resetReference.disabled = !pinned;
+
+  const outcomes = [
+    ['coverage', 'criticalHours', 'h'],
+    ['battery', 'finalBattery', 'kWh'],
+    ['optional', 'discretionaryEnergy', 'kWh'],
+  ];
+  for (const [id, key, unit] of outcomes) {
+    const delta = run[key] - referenceRun[key];
+    put(`current-${id}`, `${measured.format(run[key])} ${unit}`);
+    put(`reference-${id}`, `${measured.format(referenceRun[key])} ${unit}`);
+    put(`change-${id}`, `${signed.format(delta)} ${unit}`);
+  }
 }
 
 function showHour() {
@@ -96,6 +123,16 @@ function drawChart() {
   ctx.fillText('T+01 h', left, height - 6);
   ctx.textAlign = 'right';
   ctx.fillText(hourLabel(mission.hours), right, height - 6);
+  ctx.beginPath();
+  ctx.strokeStyle = '#a3b6c6';
+  ctx.setLineDash([5, 5]);
+  ctx.lineWidth = 1.6;
+  referenceRun.samples.forEach((sample, index) => {
+    if (index === 0) ctx.moveTo(x(index), y(sample.battery, mission.battery));
+    else ctx.lineTo(x(index), y(sample.battery, mission.battery));
+  });
+  ctx.stroke();
+  ctx.setLineDash([]);
   for (const [key, color, maximum] of [
     ['battery', '#b8a8ff', mission.battery],
     ['load', '#ffcc89', powerMax],
@@ -131,6 +168,9 @@ function rebuild() {
   put('scenario-description', mission.description);
   put('reserve-display', `${reserve.value}%${priority.checked ? '' : ' · inactive'}`);
   reserve.disabled = !priority.checked;
+  jumpBattery.textContent = `Lowest battery · ${hourLabel(run.lowestBatteryHour)}`;
+  jumpOutage.disabled = run.firstCriticalLossHour === null;
+  jumpOutage.textContent = jumpOutage.disabled ? 'No critical power loss' : `First critical loss · ${hourLabel(run.firstCriticalLossHour)}`;
   time.max = run.samples.length - 1;
   put('timeline-end', `${mission.hours} h`);
   put('coverage', `${run.criticalHours}/${mission.hours} h`);
@@ -152,6 +192,7 @@ function rebuild() {
     }
     return row;
   }));
+  updateComparison();
   showHour();
 }
 
@@ -160,6 +201,31 @@ function pause() {
   timer = undefined;
   play.textContent = 'Play timeline';
 }
+
+function jumpTo(hour) {
+  pause();
+  time.value = hour - 1;
+  showHour();
+}
+
+jumpBattery.addEventListener('click', () => jumpTo(run.lowestBatteryHour));
+jumpOutage.addEventListener('click', () => jumpTo(run.firstCriticalLossHour));
+
+byId('pin-plan').addEventListener('click', () => {
+  const enabled = systemControls.filter(input => !input.disabled && input.checked).length;
+  const protection = priority.checked ? `${reserve.value}% reserve` : 'reserve protection off';
+  const label = `Pinned plan · ${protection} · ${enabled} optional systems enabled`;
+  pinnedPlans.set(mission.id, { run, label });
+  updateComparison();
+  drawChart();
+});
+
+resetReference.addEventListener('click', () => {
+  pinnedPlans.delete(mission.id);
+  updateComparison();
+  drawChart();
+  byId('pin-plan').focus();
+});
 
 play.addEventListener('click', () => {
   if (timer) {
@@ -184,10 +250,11 @@ play.addEventListener('click', () => {
 byId('reset').addEventListener('click', () => {
   pause();
   select.value = 'lunarNight';
-  reserve.value = 20;
-  priority.checked = true;
+  reserve.value = defaultPlan.reserve;
+  priority.checked = defaultPlan.priority;
   time.value = 0;
-  for (const control of systemControls) control.checked = defaults.includes(control.value);
+  pinnedPlans.clear();
+  for (const control of systemControls) control.checked = defaultPlan.enabled.includes(control.value);
   rebuild();
 });
 

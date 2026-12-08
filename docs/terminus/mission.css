@@ -23,6 +23,8 @@ a { color: var(--cold); text-underline-offset: .25em; }
 button, select, input { font: inherit; }
 button { border: 1px solid #49708a; border-radius: 6px; color: var(--cold); background: #173346; font-weight: 650; min-height: 42px; padding: .45rem .8rem; cursor: pointer; }
 button:hover { background: #21455a; }
+button:disabled { opacity: .55; cursor: default; }
+button:disabled:hover { background: transparent; }
 :focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
 .skip { position: absolute; top: .4rem; left: .4rem; transform: translateY(-160%); z-index: 3; padding: .55rem; background: var(--base); }
 .skip:focus { transform: translateY(0); }
@@ -62,12 +64,15 @@ output { margin-inline-start: .4rem; color: var(--cold); font: .85rem var(--mono
 input[type='range'] { accent-color: var(--cold); width: 100%; min-height: 31px; margin: .2rem 0 0; cursor: pointer; }
 .timeline-ticks { display: flex; justify-content: space-between; color: var(--muted); font: .72rem var(--mono); }
 .timeline-event { margin-top: .55rem; min-height: 2em; font-size: .87rem; color: var(--muted); }
+.timeline-actions, .comparison-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+.timeline-actions button { font-size: .85rem; }
 .controls .panel-heading { margin-bottom: .8rem; }
 .quiet { background: transparent; color: var(--muted); }
 .field, legend { font-weight: 650; }
 select { display: block; width: 100%; color: var(--ink); background: #0c1622; border: 1px solid #4a6479; border-radius: 6px; min-height: 42px; padding: .45rem .65rem; margin-top: .3rem; }
 .secondary { font-size: .87rem; }
 .scenario-description { margin-block: .45rem .8rem; }
+.reserve-help { margin-block: .5rem .75rem; }
 .priority, .system-row { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
 input[type='checkbox'] { accent-color: var(--cold); width: 1.24rem; height: 1.24rem; flex: 0 0 auto; cursor: pointer; }
 input[type='checkbox']:disabled { cursor: default; }
@@ -84,11 +89,33 @@ fieldset { padding: 0; border: 0; margin: .7rem 0 0; }
 .chart-key span::before { content: ''; display: inline-block; width: .65rem; height: .65rem; border-radius: 2px; margin-right: .3rem; background: var(--cold); }
 .chart-key .load-key::before { background: var(--warm); }
 .chart-key .battery-key::before { background: var(--violet); }
+.chart-key .reference-key::before {
+  width: .9rem;
+  height: 0;
+  border-top: 2px dashed #a3b6c6;
+  border-radius: 0;
+  margin-bottom: .2rem;
+}
 #chart { display: block; width: 100%; height: 225px; margin-block: .65rem; }
 summary { color: var(--cold); cursor: pointer; }
 .table-scroll { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: .4rem 0; }
 th, td { text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); padding: .35rem .5rem; }
+.comparison { margin-top: 1rem; padding: clamp(.8rem, 2vw, 1.25rem); }
+.comparison-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  margin-bottom: .7rem;
+}
+.comparison-header .secondary { margin-top: .35rem; }
+.comparison-table { table-layout: fixed; margin-bottom: .7rem; }
+.comparison-table th, .comparison-table td { white-space: normal; padding: .55rem .5rem; }
+.comparison-table thead th:first-child { width: 39%; }
+.comparison-table td { color: var(--muted); font-family: var(--mono); }
+.comparison-table td:first-of-type, .comparison-table td:last-of-type { color: var(--cold); }
 .note { font-size: .82rem; margin-top: .65rem; }
 .footer { border-block: 1px solid var(--line) 0; font-size: .86rem; }
 @media (max-width: 830px) { .intro, .mission-layout { grid-template-columns: 1fr; } }
@@ -105,5 +132,7 @@ th, td { text-align: left; white-space: nowrap; border-bottom: 1px solid var(--l
   .metrics > div { padding: .52rem .38rem; }
   .metrics strong { font-size: 1rem; }
   .metrics small { line-height: 1.15; display: block; margin-top: .25rem; }
+  .comparison-table { font-size: .75rem; }
+  .comparison-table th, .comparison-table td { padding-inline: .25rem; }
 }
 @media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
