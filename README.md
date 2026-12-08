@@ -4,13 +4,15 @@ Senior mobile application developer in Gurugram, India. I build iOS and Android 
 
 [LinkedIn](https://www.linkedin.com/in/puneet-jaiswal-bb03ab371) · [Email](mailto:puneet020199@gmail.com)
 
+[Visit the portfolio website](https://puneetjaiswal01.github.io/Puneetjaiswal01/)
+
 ## Interactive Apps
 
 | App | What you can try |
 | --- | --- |
-| Expense Notebook | Record INR expenses, review category totals, and keep entries in your browser. |
-| Offline Sync Lab | Reproduce a competing edit and resolve it against a newer server revision. |
-| Startup Benchmark | Compare two sets of startup timings and gate a candidate on p95 and regression. |
+| [Expense Notebook](https://puneetjaiswal01.github.io/Puneetjaiswal01/#expenses) | Record INR expenses, review category totals, and keep entries in your browser. |
+| [Offline Sync Lab](https://puneetjaiswal01.github.io/Puneetjaiswal01/#sync) | Reproduce a competing edit and resolve it against a newer server revision. |
+| [Startup Benchmark](https://puneetjaiswal01.github.io/Puneetjaiswal01/#startup) | Compare two sets of startup timings and gate a candidate on p95 and regression. |
 
 [About the website and apps](./docs/README.md)
 
