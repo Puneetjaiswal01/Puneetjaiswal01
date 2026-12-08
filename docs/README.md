@@ -1,15 +1,25 @@
-# Portfolio website and apps
+# Puneet Jaiswal — portfolio website
 
-This site presents three independent engineering demos inspired by public resume topics. It uses ES modules, HTML and CSS with no build step.
+A responsive GitHub Pages portfolio served from `docs/`, built with HTML, CSS and browser-native ES modules. No build step or runtime dependencies.
 
-| App | Design |
-| --- | --- |
-| Expense Notebook | Parses decimal amounts into integer paise, aggregates totals by category, validates stored records, and persists entries in local storage. It has no backend. |
-| Offline Sync Lab | Keeps a queued edit’s original revision, detects an intervening server update, and lets the user choose which edit survives. The server exists only in memory. |
-| Startup Benchmark | Uses nearest-rank p95 and gates the candidate against both an absolute timing budget and a relative regression limit. The supplied timings are illustrative. |
+## Experience
 
-## Run locally
+- Dark graphite and mint visual system, responsive navigation, reduced-motion support, and keyboard focus states.
+- Interactive 3D architecture stack with pointer-controlled perspective, a pause control, and off-screen rendering suspension. No third-party 3D runtime.
+- PlugNear pilot case study with an illustrative product visual (not live charger data).
+- Ten source-linked project cards, filterable by Mobile and Systems & APIs, with progressive expansion.
+- Three working demos: Expense Notebook, Offline Sync Lab, and Startup Benchmark.
+- Experience timeline and direct GitHub, LinkedIn, and email links.
 
-From the repository root, run `python3 -m http.server 8000 --directory docs` and open http://localhost:8000. An HTTP server is needed to load the ES modules. Run `node --test docs/model.test.mjs` for model tests.
+`scene.mjs` renders the 3D hero. `interface.mjs` owns navigation and gallery interactions. `app.mjs` and `model.mjs` own the demos. Expense entries stay in the visitor’s browser. The sync server and benchmark samples are synthetic. Career content follows the supplied resume; the demos are independent portfolio work.
 
-The website also has a concise experience timeline and links to the public project boards. Its demo data is synthetic, except for entries visitors type into their own browser.
+## Local development
+
+From the repository root:
+
+```sh
+python3 -m http.server 3000 --directory docs
+node docs/model.test.mjs
+```
+
+Open http://localhost:3000. Google Fonts are optional; system fonts are fallbacks. All site assets and imports use relative URLs for the `/Puneetjaiswal01/` GitHub Pages path.
