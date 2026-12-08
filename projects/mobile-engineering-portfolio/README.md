@@ -1,6 +1,6 @@
 # Mobile Engineering Portfolio
 
-Ten original, focused projects covering native mobile domain design, offline systems, payments, API resilience, and release engineering. Built as educational demos using synthetic fixtures, independent of any employer.
+Ten original, focused projects covering native mobile domain design, offline systems, payments, API resilience, and release engineering. Puneet Jaiswal’s personal portfolio, developed with Codex assistance. The demos use synthetic data and are independent of employer work.
 
 | Project | Stack | Focus |
 |---|---|---|
@@ -17,6 +17,6 @@ Ten original, focused projects covering native mobile domain design, offline sys
 
 ## Verification
 
-Run `python3 verify.py` from this directory for Python and TypeScript checks. The [automated checks](https://github.com/Puneetjaiswal01/Puneetjaiswal01/actions/workflows/mobile-portfolio.yml) cover all ten projects. Running the Swift and Kotlin checks locally requires their respective toolchains. Each project has its own run instructions and limitations.
+Run `python3 verify.py` from this directory to run the six Python and TypeScript test suites and demos. The [automated checks](https://github.com/Puneetjaiswal01/Puneetjaiswal01/actions/workflows/mobile-portfolio.yml) run the tests and demos for all ten projects. Running the Swift and Kotlin checks locally requires their respective toolchains. Each project has its own run instructions and limitations.
 
 These are libraries and CLI demonstrations, not complete App Store or Play Store applications. No employer source, real transactions, private resume details, or production credentials are included.

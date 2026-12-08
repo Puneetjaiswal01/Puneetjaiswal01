@@ -1,12 +1,30 @@
 from pathlib import Path
 import subprocess
 import sys
-root = Path(__file__).parent
+
+ROOT = Path(__file__).resolve().parent
+PYTHON_TEST = (sys.executable, "-m", "unittest", "-v")
+NODE_TEST = ("node", "--test", "test.mjs")
+PROJECTS = (
+    ("mobile-release-gate", PYTHON_TEST, (sys.executable, "app.py", "fixtures/metrics.json")),
+    ("offline-sync-engine", PYTHON_TEST, (sys.executable, "app.py")),
+    ("payment-webhook-inbox", NODE_TEST, ("node", "demo.mjs")),
+    ("resilient-api-client", NODE_TEST, ("node", "demo.mjs")),
+    ("ride-match-service", PYTHON_TEST, (sys.executable, "app.py")),
+    (
+        "settlement-reconciler",
+        PYTHON_TEST,
+        (sys.executable, "app.py", "fixtures/ledger.csv", "fixtures/settlements.csv"),
+    ),
+)
+
 failed = False
-for folder in sorted(root.iterdir()):
-    if not folder.is_dir(): continue
-    command = [sys.executable, '-m', 'unittest', '-v'] if (folder / 'test_app.py').exists() else ['node', '--test', 'test.mjs'] if (folder / 'test.mjs').exists() else None
-    if command:
-        print(f'Checking {folder.name}', flush=True)
-        failed |= subprocess.run(command, cwd=folder).returncode != 0
+for project, test, demo in PROJECTS:
+    for action, command in (("test", test), ("demo", demo)):
+        print(f"{project} ({action})", flush=True)
+        try:
+            subprocess.run(command, cwd=ROOT / project, check=True, timeout=60)
+        except (OSError, subprocess.SubprocessError) as error:
+            print(f"{project} ({action}) failed: {error}", file=sys.stderr, flush=True)
+            failed = True
 sys.exit(int(failed))
