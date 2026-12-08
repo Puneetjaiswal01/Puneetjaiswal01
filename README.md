@@ -1,8 +1,18 @@
 # Puneet Jaiswal
 
-Senior mobile application developer in Gurgaon, India. I work across iOS and Android with Swift and Kotlin, with a focus on offline behavior, dependable APIs, and mobile release quality.
+Senior mobile application developer in Gurugram, India. I build iOS and Android software in Swift and Kotlin and have worked on offline sync, mobile banking, payment flows, and release engineering.
 
 [LinkedIn](https://www.linkedin.com/in/puneet-jaiswal-bb03ab371) · [Email](mailto:puneet020199@gmail.com)
+
+## Interactive Apps
+
+| App | What you can try |
+| --- | --- |
+| Expense Notebook | Record INR expenses, review category totals, and keep entries in your browser. |
+| Offline Sync Lab | Reproduce a competing edit and resolve it against a newer server revision. |
+| Startup Benchmark | Compare two sets of startup timings and gate a candidate on p95 and regression. |
+
+[About the website and apps](./docs/README.md)
 
 ## Personal Engineering Portfolio
 
@@ -22,10 +32,12 @@ Ten runnable libraries and command-line demos using synthetic data. These are in
 
 | Years | Company | Role |
 | --- | --- | --- |
-| 2026–present | Google | iOS App Developer |
-| 2024–2026 | Google | Lead Application Developer |
-| 2024 | JPMorganChase | Senior Application Developer |
-| 2023–2024 | American Express | Application Developer |
-| 2021–2023 | Razorpay | Frontend Developer and RazorpayX Key Developer |
+| Feb 2026–present | Google | iOS App Developer |
+| Nov 2024–Feb 2026 | Google | Lead Application Developer |
+| Apr–Nov 2024 | JPMorganChase | Senior Application Developer |
+| Jan 2023–Apr 2024 | American Express | Application Developer |
+| Jun 2021–Jan 2023 | Razorpay | Frontend Developer |
 
-B.Tech in Computer Science, Alliance University (2021).
+B.Tech in Computer Science & Engineering, Alliance University (2017–2021). My capstone was a Firebase ride-sharing prototype with geolocation and real-time sync.
+
+I work with SwiftUI, UIKit, Jetpack Compose, REST, GraphQL, XCTest, JUnit, and mobile delivery tooling including Fastlane and GitHub Actions.
