@@ -8,10 +8,11 @@ A responsive GitHub Pages portfolio served from `docs/`, built with HTML, CSS an
 - Interactive 3D architecture stack with pointer-controlled perspective, a pause control, and off-screen rendering suspension. No third-party 3D runtime.
 - PlugNear pilot case study with an illustrative product visual (not live charger data).
 - Ten source-linked project cards, filterable by Mobile and Systems & APIs, with progressive expansion.
-- Three working demos: Expense Notebook, Offline Sync Lab, and Startup Benchmark.
+- Three interactive case studies in `labs/`: Settlement Reconciliation, Offline Conflict Lab, and Mobile Release Gate.
+- Charge Lab for depot scheduling and trip energy estimates.
 - Experience timeline and direct GitHub, LinkedIn, and email links.
 
-`scene.mjs` renders the 3D hero. `interface.mjs` owns navigation and gallery interactions. `app.mjs` and `model.mjs` own the demos. Expense entries stay in the visitor’s browser. The sync server and benchmark samples are synthetic. Career content follows the supplied resume; the demos are independent portfolio work.
+`scene.mjs` renders the 3D hero and `interface.mjs` handles navigation and gallery filters. The case studies use simulated data and run in the browser. The [original demos](./labs/basics/) remain available there, including previously saved expense entries in the same browser.
 
 ## Local development
 

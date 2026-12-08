@@ -1,0 +1,192 @@
+.batch-panel {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, rgba(197, 244, 124, .09), transparent 70%), var(--panel);
+}
+
+.batch-reference,
+.batch-note,
+.records .panel-head p,
+.record-detail .panel-head p {
+  margin: 6px 0 0;
+}
+
+.batch-note {
+  max-width: 72ch;
+  margin-top: 16px;
+  color: var(--muted);
+}
+
+.settlement-toolbar {
+  align-items: end;
+}
+
+.settlement-toolbar .field {
+  max-width: 18rem;
+}
+
+.settlement-metrics {
+  margin: 0 0 20px;
+}
+
+.settlement-metrics dt {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.settlement-metrics dd {
+  margin: 7px 0 0;
+  font-size: clamp(1rem, 2vw, 1.55rem);
+  font-weight: 650;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.reconciliation-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 2.1fr) minmax(17rem, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.reconciliation-workspace > .panel {
+  min-width: 0;
+}
+
+.records .field {
+  min-width: 9rem;
+}
+
+.settlement-table .amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.settlement-table .variance {
+  color: #f8ce8b;
+}
+
+.settlement-table .status-pill {
+  line-height: 1.25;
+  white-space: normal;
+}
+
+.record-link {
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 32px;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.record-link[aria-pressed="true"] {
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+}
+
+.payment-type {
+  display: block;
+  font-size: .78rem;
+}
+
+.empty-records,
+.detail-explanation {
+  margin: 16px 0;
+}
+
+.record-amounts {
+  margin: 16px 0;
+}
+
+.record-amounts > div,
+.processor-lines li {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px 12px;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+  font-size: .9rem;
+}
+
+.record-amounts dt {
+  color: var(--muted);
+}
+
+.record-amounts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.processor-lines h3 {
+  font-size: 1rem;
+  margin: 20px 0 8px;
+}
+
+.processor-lines ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.processor-lines li {
+  flex-wrap: wrap;
+}
+
+.processor-lines .entry-note {
+  font-size: .82rem;
+  flex-basis: 100%;
+}
+
+.lab-method {
+  margin-top: 20px;
+}
+
+.lab-method summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.lab-method p {
+  max-width: 80ch;
+  color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+  .reconciliation-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .settlement-toolbar {
+    align-items: stretch;
+  }
+
+  .settlement-toolbar .field {
+    max-width: none;
+  }
+
+  .settlement-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .settlement-table th:nth-child(2),
+  .settlement-table th:nth-child(3),
+  .settlement-table td:nth-child(2),
+  .settlement-table td:nth-child(3) {
+    display: none;
+  }
+
+  .settlement-table th,
+  .settlement-table td {
+    padding-inline: .45rem;
+  }
+
+  .record-link {
+    min-height: 44px;
+  }
+}

@@ -564,3 +564,126 @@ form button,.actions button{font-size:14px;padding:11px}
 .charge-lab-action{margin-left:auto;white-space:nowrap;font-size:14px;color:#c6e7a5}
 .charge-lab-action>span{margin-left:12px}
 @media(max-width:640px){.charge-lab-banner{padding:24px 20px;gap:18px;flex-wrap:wrap}.charge-lab-icon{width:40px;height:50px;font-size:27px}.charge-lab-banner>div{flex:1}.charge-lab-banner h3{font-size:20px}.charge-lab-action{margin-left:58px}}
+
+.case-lab-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.case-lab-card {
+  --case-accent: #c5f47c;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #46563a;
+  border-radius: 12px;
+  background: #181e16;
+  box-shadow: 0 14px 30px #0003;
+  transition: border-color .2s, transform .2s;
+}
+.case-lab-sync { --case-accent: #9be9db; }
+.case-lab-release { --case-accent: #d7c5ff; }
+.case-lab-card:focus-within {
+  border-color: var(--case-accent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case-lab-card:hover {
+    border-color: var(--case-accent);
+    transform: translateY(-4px);
+  }
+}
+.case-lab-visual {
+  display: grid;
+  min-height: 172px;
+  place-items: center;
+  padding: 26px 22px;
+  border-bottom: 1px solid #394532;
+  background:
+    radial-gradient(ellipse at 50% 85%, color-mix(in srgb, var(--case-accent) 14%, transparent), transparent 69%),
+    repeating-linear-gradient(90deg, #e9ffcf0b 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(0deg, #e9ffcf0b 0 1px, transparent 1px 28px),
+    #111810;
+}
+.case-diagram {
+  display: grid;
+  grid-template-columns: 1fr 22px 1fr;
+  justify-items: stretch;
+  align-items: center;
+  width: min(260px, 100%);
+  font: 12px var(--mono);
+  color: var(--case-accent);
+  transform: perspective(550px) rotateX(10deg);
+}
+.case-diagram span,
+.case-diagram strong {
+  padding: 8px 6px;
+  border: 1px solid color-mix(in srgb, var(--case-accent) 45%, #101210);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--case-accent) 12%, #171e15);
+  box-shadow: 0 3px 0 #080c07, 0 6px 16px #0006;
+  text-align: center;
+}
+.case-diagram i {
+  width: 100%;
+  height: 1px;
+  background: color-mix(in srgb, var(--case-accent) 60%, transparent);
+}
+.case-diagram strong {
+  grid-column: 1 / -1;
+  justify-self: center;
+  position: relative;
+  margin-top: 20px;
+  padding-inline: 12px;
+  color: #edf3e8;
+}
+.case-diagram strong::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: 1px;
+  height: 22px;
+  background: color-mix(in srgb, var(--case-accent) 60%, transparent);
+}
+.case-lab-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+.case-lab-copy .case-lab-domain {
+  margin: 0 0 10px;
+  color: var(--case-accent);
+  font: 12px var(--mono);
+}
+.case-lab-copy h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.3rem, 2vw, 1.55rem);
+  line-height: 1.18;
+  letter-spacing: -.025em;
+}
+.case-lab-copy p { color: var(--muted); margin-bottom: 18px; }
+.case-lab-copy a {
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--case-accent);
+  text-decoration: underline;
+  text-underline-offset: .28em;
+}
+#labs .charge-lab-banner { margin-bottom: 0; }
+
+@media (min-width: 641px) and (max-width: 900px) {
+  .nav-wrap nav { gap: 16px; }
+}
+@media (max-width: 820px) {
+  .case-lab-grid { grid-template-columns: 1fr; }
+  .case-lab-card { display: grid; grid-template-columns: minmax(170px, .7fr) 1fr; }
+  .case-lab-visual { border-right: 1px solid #394532; border-bottom: 0; }
+}
+@media (max-width: 520px) {
+  .case-lab-card { display: flex; }
+  .case-lab-visual { min-height: 140px; border-right: 0; border-bottom: 1px solid #394532; }
+}

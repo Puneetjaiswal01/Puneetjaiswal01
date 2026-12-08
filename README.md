@@ -26,9 +26,9 @@ PlugNear connects EV drivers with neighbourhood hosts who can offer a compatible
 
 | App | What you can try |
 | --- | --- |
-| [Expense Notebook](https://puneetjaiswal01.github.io/Puneetjaiswal01/#expenses) | Record INR expenses, review category totals, and keep entries in your browser. |
-| [Offline Sync Lab](https://puneetjaiswal01.github.io/Puneetjaiswal01/#sync) | Reproduce a competing edit and resolve it against a newer server revision. |
-| [Startup Benchmark](https://puneetjaiswal01.github.io/Puneetjaiswal01/#startup) | Compare two sets of startup timings and gate a candidate on p95 and regression. |
+| [Settlement Reconciliation](https://puneetjaiswal01.github.io/Puneetjaiswal01/labs/settlement/) | Match settlement records to a merchant ledger and investigate exceptions. |
+| [Offline Conflict Lab](https://puneetjaiswal01.github.io/Puneetjaiswal01/labs/offline-sync/) | Reproduce competing edits on two devices and resolve a version conflict. |
+| [Mobile Release Gate](https://puneetjaiswal01.github.io/Puneetjaiswal01/labs/release/) | Compare build telemetry and evaluate a release against performance and quality thresholds. |
 
 [About the website and apps](./docs/README.md)
 

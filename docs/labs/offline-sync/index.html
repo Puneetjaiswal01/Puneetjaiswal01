@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="Simulate offline mobile edits, reconcile a version conflict, and retry a write safely in Puneet Jaiswal's engineering lab.">
+  <title>Offline Conflict Lab | Puneet Jaiswal</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="sync.css">
+  <script src="app.mjs" type="module"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-shell lab-nav">
+      <a class="breadcrumb" href="../../#labs">Portfolio / Labs</a>
+      <span class="lab-context">Mobile systems</span>
+    </div>
+  </header>
+  <main class="lab-shell">
+    <div class="lab-intro">
+      <h1>Offline Conflict Lab</h1>
+      <p>Two devices edit the same pickup note. Reconnect a device, inspect the conflicting revisions, and choose which copy to keep.</p>
+    </div>
+
+    <noscript><p>This lab needs JavaScript to simulate the two devices.</p></noscript>
+
+    <section class="panel sync-scenario" aria-labelledby="scenario-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="scenario-heading">Practice scenario</h2>
+          <p class="muted">The phone queued an edit offline while the tablet saved a newer revision. Reconnect the phone and sync to see the conflict.</p>
+        </div>
+        <div class="toolbar">
+          <button type="button" id="load-scenario" class="button">Load scenario</button>
+          <button type="button" id="reset-lab" class="button">Start fresh</button>
+        </div>
+      </div>
+      <p class="sync-feedback" id="feedback" role="status"></p>
+    </section>
+
+    <div class="metric-grid" aria-label="Simulation state">
+      <div class="metric-card"><span>Server revision</span><strong id="revision-count">r2</strong></div>
+      <div class="metric-card"><span>Pending writes</span><strong id="pending-count">1</strong></div>
+      <div class="metric-card"><span>Unresolved conflicts</span><strong id="conflict-count">0</strong></div>
+    </div>
+
+    <div class="sync-workspace">
+      <div class="sync-devices">
+        <section class="panel device-card" data-device="phone" aria-labelledby="phone-heading">
+          <div class="panel-head">
+            <h2 id="phone-heading">Phone</h2>
+            <span class="status-pill" data-part="connection-status"></span>
+          </div>
+          <label class="sync-toggle"><input type="checkbox" data-part="connection"> Connected</label>
+          <dl class="snapshot">
+            <dt>Last known copy</dt>
+            <dd data-part="snapshot"></dd>
+            <dt>Outbox</dt>
+            <dd data-part="pending"></dd>
+          </dl>
+          <form class="device-form">
+            <label class="field" for="phone-draft">Pickup note</label>
+            <textarea id="phone-draft" data-part="draft" rows="2" maxlength="140" required></textarea>
+            <div class="toolbar">
+              <button class="button" type="submit" data-part="queue">Queue draft</button>
+              <button class="button primary" type="button" data-part="sync">Sync phone</button>
+            </div>
+          </form>
+          <label class="sync-toggle ack-toggle"><input type="checkbox" data-part="drop-ack"> Drop next write acknowledgement</label>
+          <div class="conflict-box" data-part="conflict" hidden>
+            <h3>Review the conflict</h3>
+            <dl class="conflict-copies">
+              <dt data-part="server-label">Server copy</dt><dd data-part="server-copy"></dd>
+              <dt data-part="draft-label">Queued draft</dt><dd data-part="draft-copy"></dd>
+            </dl>
+            <div class="toolbar">
+              <button type="button" class="button" data-part="keep-server">Keep server copy</button>
+              <button type="button" class="button primary" data-part="keep-local">Publish draft</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel device-card" data-device="tablet" aria-labelledby="tablet-heading">
+          <div class="panel-head">
+            <h2 id="tablet-heading">Tablet</h2>
+            <span class="status-pill" data-part="connection-status"></span>
+          </div>
+          <label class="sync-toggle"><input type="checkbox" data-part="connection"> Connected</label>
+          <dl class="snapshot">
+            <dt>Last known copy</dt>
+            <dd data-part="snapshot"></dd>
+            <dt>Outbox</dt>
+            <dd data-part="pending"></dd>
+          </dl>
+          <form class="device-form">
+            <label class="field" for="tablet-draft">Pickup note</label>
+            <textarea id="tablet-draft" data-part="draft" rows="2" maxlength="140" required></textarea>
+            <div class="toolbar">
+              <button class="button" type="submit" data-part="queue">Queue draft</button>
+              <button class="button primary" type="button" data-part="sync">Sync tablet</button>
+            </div>
+          </form>
+          <label class="sync-toggle ack-toggle"><input type="checkbox" data-part="drop-ack"> Drop next write acknowledgement</label>
+          <div class="conflict-box" data-part="conflict" hidden>
+            <h3>Review the conflict</h3>
+            <dl class="conflict-copies">
+              <dt data-part="server-label">Server copy</dt><dd data-part="server-copy"></dd>
+              <dt data-part="draft-label">Queued draft</dt><dd data-part="draft-copy"></dd>
+            </dl>
+            <div class="toolbar">
+              <button type="button" class="button" data-part="keep-server">Keep server copy</button>
+              <button type="button" class="button primary" data-part="keep-local">Publish draft</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sync-inspector" aria-label="Server inspection">
+        <section class="panel" aria-labelledby="server-heading">
+          <div class="panel-head"><h2 id="server-heading">Server copy</h2><span class="status-pill" id="server-revision"></span></div>
+          <p id="server-note"></p>
+        </section>
+        <section class="panel trace-panel" aria-labelledby="trace-heading">
+          <div class="panel-head"><h2 id="trace-heading">Event trace</h2><span class="mono muted">Newest first</span></div>
+          <ol id="events" class="event-list"></ol>
+        </section>
+      </aside>
+    </div>
+
+    <section class="panel sync-design" aria-labelledby="design-heading">
+      <h2 id="design-heading">Why versions matter</h2>
+      <p>The server accepts a draft only if its base revision is current. A concurrent edit requires an explicit choice before either copy is discarded. Operation IDs let a client retry after a lost acknowledgement without applying the same write twice.</p>
+      <p class="muted">This is an in-memory simulation. A deployed system would store the outbox on-device and record operation IDs atomically with server writes.</p>
+      <a href="https://github.com/Puneetjaiswal01/Puneetjaiswal01/tree/main/projects/mobile-engineering-portfolio/offline-sync-engine">Explore the SQLite outbox implementation</a>
+    </section>
+  </main>
+</body>
+</html>

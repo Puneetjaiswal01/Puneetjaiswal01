@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="Investigate payment settlement discrepancies and export an audit trail in a sample reconciliation console.">
+  <title>Settlement Reconciliation | Puneet Jaiswal</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="settlement.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-shell lab-nav">
+      <a class="breadcrumb" href="../../#labs">Portfolio / Labs</a>
+      <span class="lab-context">Payments</span>
+    </div>
+  </header>
+  <main class="lab-shell">
+    <div class="lab-intro">
+      <h1>Settlement Reconciliation</h1>
+      <p>Compare an internal payment ledger with a processor’s settlement file. Inspect the records behind each discrepancy before closing the batch.</p>
+    </div>
+    <noscript><p>This lab needs JavaScript to compare the sample batches.</p></noscript>
+
+    <section class="panel batch-panel" aria-labelledby="batch-title">
+      <div class="panel-head">
+        <div>
+          <h2 id="batch-title">Settlement batch</h2>
+          <p class="muted batch-reference" id="batch-reference"></p>
+        </div>
+        <span class="status-pill" id="batch-status" role="status"></span>
+      </div>
+      <div class="toolbar settlement-toolbar">
+        <div class="field">
+          <label for="batch-select">Sample batch</label>
+          <select id="batch-select">
+            <option value="exceptions">Mixed exceptions</option>
+            <option value="offsets">Offsetting discrepancies</option>
+            <option value="clean">Fully reconciled</option>
+          </select>
+        </div>
+        <button class="button" id="export-report" type="button">Export batch CSV</button>
+      </div>
+      <p class="batch-note" id="batch-note"></p>
+    </section>
+
+    <dl class="metric-grid settlement-metrics" aria-label="Batch totals">
+      <div class="metric-card"><dt>Expected net</dt><dd id="expected-net"></dd></div>
+      <div class="metric-card"><dt>Reported net</dt><dd id="reported-net"></dd></div>
+      <div class="metric-card"><dt>Net variance</dt><dd id="net-variance"></dd></div>
+      <div class="metric-card"><dt>Exceptions</dt><dd id="exception-count"></dd></div>
+    </dl>
+
+    <div class="reconciliation-workspace">
+      <section class="panel records" aria-labelledby="records-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="records-title">Payment records</h2>
+            <p class="muted" id="record-count" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="row-filter">Show records</label>
+            <select id="row-filter">
+              <option value="all">All records</option>
+              <option value="exceptions">Exceptions only</option>
+              <option value="matched">Matched only</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table settlement-table">
+            <thead>
+              <tr><th scope="col">Payment</th><th scope="col">Expected</th><th scope="col">Reported</th><th scope="col">Variance</th><th scope="col">Status</th></tr>
+            </thead>
+            <tbody id="reconciliation-rows"></tbody>
+          </table>
+        </div>
+        <p id="empty-records" class="muted empty-records" hidden>No records match this filter.</p>
+      </section>
+      <section class="panel record-detail" id="record-detail" aria-labelledby="detail-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="detail-title">Record inspector</h2>
+            <p class="muted mono" id="detail-reference"></p>
+          </div>
+        </div>
+        <p class="detail-explanation" id="detail-explanation"></p>
+        <dl class="record-amounts" id="detail-amounts"></dl>
+        <div class="processor-lines" id="detail-lines"></div>
+      </section>
+    </div>
+
+    <details class="panel lab-method">
+      <summary>How the matching works</summary>
+      <p>Expected net is the captured amount minus the ledger fee and any refund. Values are stored as integer paise so decimal rounding cannot create a discrepancy. Rows match on payment ID, and the console compares the expected net with every reported entry for that ID.</p>
+      <p>A batch is clear only when every payment matches. Equal and opposite differences can cancel in the batch total, and repeated entries stay visible even when their amounts happen to balance.</p>
+    </details>
+    <p class="lab-footnote">Sample data only. This lab models one INR settlement batch and does not connect to a bank or payment processor.</p>
+  </main>
+</body>
+</html>

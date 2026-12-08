@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Evaluate a simulated mobile build against cold-start, reliability, and test coverage thresholds.">
+  <meta name="theme-color" content="#101210">
+  <title>Mobile Release Gate | Puneet Jaiswal</title>
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../lab.css">
+  <link rel="stylesheet" href="release.css">
+  <script src="app.mjs" type="module"></script>
+</head>
+<body>
+  <header class="lab-header">
+    <div class="lab-shell lab-nav">
+      <a class="breadcrumb" href="../../#labs">Portfolio / Labs</a>
+      <span class="lab-context">Release engineering</span>
+    </div>
+  </header>
+
+  <main class="lab-shell">
+    <div class="lab-intro">
+      <h1>Mobile Release Gate</h1>
+      <p>Evaluate startup performance, crash-free sessions, and test coverage before moving a mobile build into staged rollout.</p>
+    </div>
+
+    <section class="panel release-overview" aria-labelledby="decision-heading">
+      <div class="panel-head overview-head">
+        <div>
+          <p class="build-ref mono" id="build-ref">Build 5.8.0-rc.4</p>
+          <h2 id="decision-heading">Rollout decision</h2>
+        </div>
+        <label class="field scenario-field" for="scenario">
+          <span>Build scenario</span>
+          <select id="scenario">
+            <option value="ready">Healthy candidate</option>
+            <option value="startup">Slow cold start</option>
+            <option value="stability">Stability regression</option>
+            <option value="thin">Insufficient telemetry</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="release-verdict" id="verdict" role="status" aria-atomic="true">
+        <span class="status-pill" id="decision" data-state="neutral">Evaluating</span>
+        <p id="decision-detail">Loading synthetic build telemetry.</p>
+      </div>
+
+      <div class="metric-grid release-metrics">
+        <div class="metric-card">
+          <span class="muted">Cold-start p95</span>
+          <strong id="startup-value">—</strong>
+          <span id="regression-value" class="mono muted">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="muted">Crash-free sessions</span>
+          <strong id="stability-value">—</strong>
+          <span id="sessions-value" class="mono muted">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="muted">Line coverage</span>
+          <strong id="coverage-value">—</strong>
+          <span id="coverage-limit" class="mono muted">—</span>
+        </div>
+        <div class="metric-card">
+          <span class="muted">Candidate starts</span>
+          <strong id="sample-value">—</strong>
+          <span id="sample-limit" class="mono muted">—</span>
+        </div>
+      </div>
+      <noscript><p>Enable JavaScript to evaluate the example build scenarios.</p></noscript>
+    </section>
+
+    <div class="split release-workspace">
+      <section class="panel release-evidence" aria-labelledby="evidence-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="evidence-heading">Decision evidence</h2>
+            <p class="muted">Both the absolute budget and the baseline comparison must pass.</p>
+          </div>
+        </div>
+        <div class="startup-chart" aria-label="Cold-start p95 comparison">
+          <div class="chart-row">
+            <span>Baseline</span>
+            <div class="chart-track" aria-hidden="true"><div id="baseline-bar" class="chart-bar"></div></div>
+            <strong class="mono" id="baseline-chart-value">—</strong>
+          </div>
+          <div class="chart-row">
+            <span>Candidate</span>
+            <div class="chart-track" aria-hidden="true"><div id="candidate-bar" class="chart-bar candidate-bar"></div></div>
+            <strong class="mono" id="candidate-chart-value">—</strong>
+          </div>
+        </div>
+        <ul class="quality-checks" id="quality-checks" role="list"></ul>
+      </section>
+
+      <section class="panel release-policy" aria-labelledby="policy-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="policy-heading">Release policy</h2>
+            <p class="muted">Change the thresholds and evaluate the same build.</p>
+          </div>
+        </div>
+        <form id="policy-form">
+          <div class="policy-fields">
+            <label class="field">
+              <span>Startup p95 budget (ms)</span>
+              <input name="budget" type="number" required min="1" max="600000" step="1" value="850">
+            </label>
+            <label class="field">
+              <span>Allowed p95 regression (%)</span>
+              <input name="maxRegression" type="number" required min="0" max="100" step="0.1" value="5">
+            </label>
+            <label class="field">
+              <span>Minimum crash-free sessions (%)</span>
+              <input name="minCrashFree" type="number" required min="0" max="100" step="0.01" value="99.80">
+            </label>
+            <label class="field">
+              <span>Minimum line coverage (%)</span>
+              <input name="minCoverage" type="number" required min="0" max="100" step="0.1" value="80">
+            </label>
+            <label class="field">
+              <span>Startup samples per build</span>
+              <input name="minSamples" type="number" required min="5" max="5000" step="1" value="20">
+            </label>
+          </div>
+          <div class="toolbar policy-actions">
+            <button class="button primary" type="submit">Evaluate build</button>
+            <button class="button" id="reset-policy" type="button">Reset policy</button>
+          </div>
+          <p id="policy-feedback" class="muted policy-feedback" role="status"></p>
+        </form>
+      </section>
+    </div>
+
+    <section class="panel release-notes" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">What the gate tells you</h2>
+      <p>The nearest-rank p95 compares the slow end of startup timings. The budget protects that experience in absolute terms, and the baseline comparison catches regressions that still fit the budget. A minimum sample count limits decisions from thin telemetry. Production gates would also segment comparable measurements by platform and device class and monitor rollback signals during rollout.</p>
+    </section>
+    <p class="lab-footnote">This simulator uses synthetic telemetry and runs in your browser.</p>
+  </main>
+</body>
+</html>
